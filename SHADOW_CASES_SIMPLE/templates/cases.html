@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Cases | SHADOW CASES</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/">SHADOW CASES</a>
+        <div><a href="/">Home</a><a href="/cases">Mystery Cases</a></div>
+    </nav>
+
+    <main class="page">
+        <div class="page-heading">
+            <p class="eyebrow">CHOOSE YOUR INVESTIGATION</p>
+            <h1>Mystery Cases</h1>
+            <p>Five cases. Five challenges. Can you solve them all?</p>
+        </div>
+
+        <div class="case-grid">
+            {% for case_id, case in cases.items() %}
+            <article class="case-card">
+                <p class="case-number">CASE {{ "%02d"|format(case_id) }}</p>
+                <h2>{{ case.title }}</h2>
+                <p>{{ case.story }}</p>
+                <span class="difficulty">{{ case.difficulty }}</span>
+                <a class="button" href="{{ url_for('investigation', case_id=case_id) }}">Start Case</a>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="score-link"><a href="/reset">Reset my score</a></p>
+    </main>
+
+    <footer>SHADOW CASES · THINK CAREFULLY BEFORE YOU ACCUSE</footer>
+</body>
+</html>

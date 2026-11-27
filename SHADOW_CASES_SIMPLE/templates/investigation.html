@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ case.title }} | SHADOW CASES</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a class="logo" href="/">SHADOW CASES</a>
+        <div><a href="/">Home</a><a href="/cases">All Cases</a></div>
+    </nav>
+
+    <main class="investigation">
+        <div class="page-heading">
+            <p class="eyebrow">INVESTIGATION · CASE {{ "%02d"|format(case_id) }}</p>
+            <h1>{{ case.title }}</h1>
+            <span class="difficulty">{{ case.difficulty }}</span>
+        </div>
+
+        <section class="panel">
+            <h2>Case Story</h2>
+            <p>{{ case.story }}</p>
+
+            <h2>Evidence and Clues</h2>
+            <ol class="clues">
+                {% for clue in case.clues %}
+                <li>{{ clue }}</li>
+                {% endfor %}
+            </ol>
+
+            <h2>Suspects</h2>
+            <form method="POST">
+                {% for suspect in case.suspects %}
+                <label class="suspect">
+                    <input type="radio" name="suspect" value="{{ suspect }}" required>
+                    <span>{{ suspect }}</span>
+                </label>
+                {% endfor %}
+                <button class="button submit" type="submit">Submit Answer</button>
+            </form>
+
+            {% if result %}
+            <div class="result">
+                <h2>{{ result }}</h2>
+                <p>Points earned this attempt: <strong>{{ points }}</strong></p>
+                <p>Total score: <strong>{{ total_score }}</strong></p>
+                {% if explanation %}
+                <p><strong>Explanation:</strong> {{ explanation }}</p>
+                {% endif %}
+                <a class="button" href="/cases">Back to Cases</a>
+            </div>
+            {% endif %}
+        </section>
+        <p class="score-link"><a href="/cases">Return to all cases</a></p>
+    </main>
+
+    <footer>SHADOW CASES · FOLLOW THE EVIDENCE</footer>
+</body>
+</html>
